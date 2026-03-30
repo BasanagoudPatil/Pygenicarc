@@ -13,12 +13,18 @@ Class-based views
 Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+
+
+    path('api/login/', TokenObtainPairView.as_view(), name='login'),
+ path('api/token/refresh/', TokenRefreshView.as_view()),
 """
 from django.contrib import admin
 from django.urls import path,include
 from rest_framework.routers import DefaultRouter
 from students.views import StudentViewSet
 from events.views import EventViewSet
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
 
 
 router = DefaultRouter()
@@ -28,5 +34,14 @@ router.register(r'events', EventViewSet)
 
 urlpatterns = [
  path('admin/', admin.site.urls),
+
+ # existing APIs
  path('api/', include(router.urls)),
+
+ # 🔥 ADD THIS LINE
+ path('api/accounts/', include('accounts.urls')),
+
+ # login
+ path('api/login/', TokenObtainPairView.as_view(), name='login'),
+ path('api/token/refresh/', TokenRefreshView.as_view()),
 ]
